@@ -14,7 +14,7 @@ export default function WelcomeBanner() {
         </div>
         <h2 className={styles.title}>
           Witaj w sklepie{" "}
-          <span className={styles.titleAccent}>Nocnych Sów</span>
+          <span className={styles.titleAccent}>Mrocznych Sów</span>
         </h2>
         <p className={styles.text}>
           Grasz na <strong>Mrocznych ZakamARKach</strong> i potrzebujesz
