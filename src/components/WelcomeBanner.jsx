@@ -10,7 +10,7 @@ export default function WelcomeBanner() {
       <div className={styles.inner}>
         <div className={styles.badge}>
           <span className={styles.badgeDot} />
-          NOCNE SOWY · Mroczne ZakamARKi
+          MROCZNE SOWY · Mroczne ZakamARKi
         </div>
         <h2 className={styles.title}>
           Witaj w sklepie{" "}
@@ -20,7 +20,7 @@ export default function WelcomeBanner() {
           Grasz na <strong>Mrocznych ZakamARKach</strong> i potrzebujesz
           przewagi? Trafiłeś we właściwe miejsce. Oferujemy wyselekcjonowane
           dino z mutowanymi statami, sprzęt Ascendant i blueprinty — wszystko
-          hodowane i zdobywane przez tribe <strong>NOCNE SOWY</strong>.
+          hodowane i zdobywane przez tribe <strong>MROCZNE SOWY</strong>.
         </p>
         <p className={`${styles.text} ${styles.text2}`}>
           Kliknij kartę produktu, skopiuj zamówienie i wyślij prv na Discord do:
