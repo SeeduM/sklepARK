@@ -4,9 +4,18 @@
   border-radius: 14px;
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition:
+    border-color 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out),
+    transform 0.2s var(--ease-out);
   touch-action: manipulation;
   position: relative;
+  animation: cardFadeIn 0.3s var(--ease-out) both;
+}
+
+.card:active {
+  transform: scale(0.98);
+  transition: transform 0.1s var(--ease-out);
 }
 
 .card::before {
@@ -16,18 +25,22 @@
   border-radius: 14px;
   background: linear-gradient(135deg, rgba(124, 58, 237, 0.06) 0%, transparent 60%);
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.25s var(--ease-out);
   pointer-events: none;
   z-index: 0;
 }
 
-.card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 0 28px var(--accent-glow), 0 8px 32px rgba(0,0,0,0.4);
-  transform: translateY(-4px);
-}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 28px var(--accent-glow), 0 8px 32px rgba(0,0,0,0.4);
+    transform: translateY(-4px);
+  }
 
-.card:hover::before { opacity: 1; }
+  .card:hover::before { opacity: 1; }
+
+  .card:hover .image { transform: scale(1.07); }
+}
 
 .imageWrap {
   width: 100%;
@@ -45,10 +58,8 @@
   height: auto;
   max-height: 220px;
   object-fit: contain;
-  transition: transform 0.35s ease;
+  transition: transform 0.3s var(--ease-out);
 }
-
-.card:hover .image { transform: scale(1.07); }
 
 .body {
   padding: 0.9rem;
@@ -92,7 +103,7 @@
 }
 
 .price {
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 600;
   font-family: var(--font-heading);
   letter-spacing: 0.05em;
@@ -106,4 +117,15 @@
 
 .price strong {
   font-weight: 700;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

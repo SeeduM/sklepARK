@@ -1,13 +1,16 @@
+import { isAvailable } from './availability';
+
 // Generator tekstu zamówienia do wklejenia na Discord
-export function generateOrderText(product, category) {
+export function generateOrderText(product, category, tierLabel) {
   const sep = '━━━━━━━━━━━━━━━━━━';
   const price = product.price ? `Cena: ${product.price}` : 'Cena: z kalkulatora';
 
   if (category === 'Dinos') {
     const mut = (base, mut) => mut ? `${base} (+${mut} mut)` : `${base} (bazowe)`;
+    const tierLine = tierLabel ? `\nWariant: ${tierLabel}` : '';
     return `🦖 ZAMÓWIENIE - ${product.name}
 ${sep}
-Level: ${product.level}
+Level: ${product.level}${tierLine}
 
 Statystyki:
 • HP:    ${mut(product.hp_base, product.hp_mut)}
@@ -15,7 +18,7 @@ Statystyki:
 • STM:   ${mut(product.stm_base, product.stm_mut)}
 • WAGA:  ${mut(product.weight_base, product.weight_mut)}
 
-Status: ${product.available ? 'Dostępny' : 'Niedostępny'}
+Status: ${isAvailable(product.available) ? 'Dostępny' : 'Niedostępny'}
 ${price}
 ${sep}`;
   }
@@ -32,7 +35,7 @@ ${sep}`;
   return `${icon} ZAMÓWIENIE - ${product.name}
 ${sep}${details}
 
-Status: ${product.available ? 'Dostępny' : 'Niedostępny'}
+Status: ${isAvailable(product.available) ? 'Dostępny' : 'Niedostępny'}
 ${price}
 ${sep}`;
 }

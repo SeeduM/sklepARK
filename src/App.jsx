@@ -23,9 +23,10 @@ export default function App() {
 
   const filtered = useMemo(() => {
     const q = search.toLowerCase().trim();
+    const byName = (a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'pl', { sensitivity: 'base' });
 
     if (isSearching) {
-      return allData.filter(p => p.name?.toLowerCase().includes(q));
+      return allData.filter(p => p.name?.toLowerCase().includes(q)).sort(byName);
     }
 
     let items = categoryData;
@@ -34,7 +35,7 @@ export default function App() {
         p.type?.split(',').map(t => t.trim()).includes(dinoType)
       );
     }
-    return items;
+    return [...items].sort(byName);
   }, [categoryData, allData, category, dinoType, search, isSearching]);
 
   const handleCategoryChange = (cat) => {

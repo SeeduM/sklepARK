@@ -21,14 +21,24 @@
   font-weight: 700;
   font-family: var(--font-heading);
   letter-spacing: 0.08em;
-  transition: all 0.2s ease;
+  transition:
+    border-color 0.15s var(--ease-out),
+    color 0.15s var(--ease-out),
+    background 0.15s var(--ease-out);
   touch-action: manipulation;
 }
 
-.btn:hover {
-  border-color: var(--accent-light);
-  color: var(--accent-light);
-  background: rgba(124, 58, 237, 0.1);
+.btn:active {
+  transform: scale(0.96);
+  transition: transform 0.1s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    border-color: var(--accent-light);
+    color: var(--accent-light);
+    background: rgba(124, 58, 237, 0.1);
+  }
 }
 
 .btn:focus-visible {

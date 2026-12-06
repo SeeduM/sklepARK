@@ -8,6 +8,11 @@
   justify-content: center;
   z-index: 200;
   padding: 1rem;
+  transition: opacity 0.2s var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 600px) {
@@ -19,6 +24,7 @@
     border-radius: 18px 18px 0 0;
     max-height: 92vh;
     border-bottom: none;
+    transform-origin: bottom center;
   }
   .image { border-radius: 18px 18px 0 0; }
   .name { font-size: 1.1rem; }
@@ -35,6 +41,12 @@
   overflow-y: auto;
   position: relative;
   box-shadow: 0 0 60px rgba(124, 58, 237, 0.2), 0 24px 64px rgba(0,0,0,0.6);
+  transition: transform 0.25s var(--ease-out), opacity 0.2s var(--ease-out);
+
+  @starting-style {
+    transform: scale(0.96);
+    opacity: 0;
+  }
 }
 
 .close {
@@ -53,13 +65,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
+    transform 0.1s var(--ease-out);
 }
 
-.close:hover {
-  border-color: var(--accent-cta);
-  color: var(--accent-cta);
-  box-shadow: 0 0 12px var(--accent-cta-glow);
+.close:active {
+  transform: scale(0.93);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .close:hover {
+    border-color: var(--accent-cta);
+    color: var(--accent-cta);
+    box-shadow: 0 0 12px var(--accent-cta-glow);
+  }
 }
 
 .image {
@@ -163,12 +185,18 @@
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
 }
 
-.ytThumb:hover {
-  border-color: var(--accent);
-  box-shadow: 0 0 20px var(--accent-glow);
+@media (hover: hover) and (pointer: fine) {
+  .ytThumb:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
+
+  .ytThumb:hover .ytPlay { background: rgba(0,0,0,0.55); }
 }
 
 .ytImg {
@@ -187,10 +215,8 @@
   font-size: 2.5rem;
   color: #fff;
   background: rgba(0,0,0,0.35);
-  transition: background 0.2s ease;
+  transition: background 0.2s var(--ease-out);
 }
-
-.ytThumb:hover .ytPlay { background: rgba(0,0,0,0.55); }
 
 .copyBtn {
   background: linear-gradient(135deg, var(--accent-cta) 0%, #d97706 100%);
@@ -202,14 +228,22 @@
   font-weight: 700;
   font-family: var(--font-heading);
   letter-spacing: 0.05em;
-  transition: all 0.2s ease;
+  transition:
+    box-shadow 0.2s var(--ease-out),
+    transform 0.1s var(--ease-out);
   margin-top: 0.5rem;
   box-shadow: 0 4px 16px rgba(244, 63, 94, 0.3);
 }
 
-.copyBtn:hover {
-  box-shadow: 0 0 28px var(--accent-cta-glow), 0 4px 16px rgba(0,0,0,0.3);
-  transform: translateY(-1px);
+.copyBtn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .copyBtn:hover {
+    box-shadow: 0 0 28px var(--accent-cta-glow), 0 4px 16px rgba(0,0,0,0.3);
+    transform: translateY(-1px);
+  }
 }
 
 .toast {
@@ -240,18 +274,28 @@
   font-family: var(--font-heading);
   letter-spacing: 0.08em;
   width: 100%;
-  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background 0.15s var(--ease-out),
+    border-color 0.15s var(--ease-out),
+    box-shadow 0.15s var(--ease-out),
+    transform 0.1s var(--ease-out);
 }
 
-.detailBtn:hover {
-  background: rgba(124,58,237,0.15);
-  border-color: var(--accent-light);
-  box-shadow: 0 0 14px rgba(167,139,250,0.2);
+.detailBtn:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .detailBtn:hover {
+    background: rgba(124,58,237,0.15);
+    border-color: var(--accent-light);
+    box-shadow: 0 0 14px rgba(167,139,250,0.2);
+  }
 }
 
 .arrow {
   flex-shrink: 0;
-  transition: transform 0.3s ease;
+  transition: transform 0.25s var(--ease-in-out);
 }
 
 .arrowOpen {
@@ -261,7 +305,7 @@
 .extraPanel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.35s ease;
+  transition: grid-template-rows 0.3s var(--ease-out);
   overflow: hidden;
 }
 
@@ -280,4 +324,41 @@
   border-radius: 0 0 10px 10px;
   display: block;
   margin-top: 0.5rem;
+}
+
+/* Warianty mutacji — przyciski tierów */
+.tiers {
+  margin: 0.9rem 0 0.4rem;
+}
+.tiersLabel {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+.tierBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.tierBtn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  transition: all 0.15s;
+}
+.tierBtn:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+.tierActive {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 14px var(--accent-glow);
 }

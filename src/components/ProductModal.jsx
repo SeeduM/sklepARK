@@ -78,9 +78,30 @@ function getYtId(url) {
   return m ? m[1] : null;
 }
 
+// Warianty mutacji dinozaura: kolumna `variants` (JSON). Każdy wariant to inny
+// tier mutacji + cena; bazowe staty zostają te same.
+function parseVariants(raw) {
+  if (!raw) return [];
+  try {
+    const arr = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    return Array.isArray(arr) ? arr.filter(v => v && typeof v === 'object') : [];
+  } catch {
+    return [];
+  }
+}
+
 export default function ProductModal({ product, category, onClose }) {
   const [toast, setToast] = useState(false);
   const [showExtra, setShowExtra] = useState(false);
+
+  const variants = category === 'Dinos' ? parseVariants(product.variants) : [];
+  const [tier, setTier] = useState(0);
+  const activeVar = variants[tier] || null;
+  // Produkt "widokowy": przy wybranym wariancie podmienia mutacje i cenę.
+  const view = activeVar
+    ? { ...product, hp_mut: activeVar.hp_mut, dmg_mut: activeVar.dmg_mut,
+        stm_mut: activeVar.stm_mut, weight_mut: activeVar.weight_mut, price: activeVar.price }
+    : product;
 
   useEffect(() => {
     const onKey = e => { if (e.key === 'Escape') onClose(); };
@@ -103,7 +124,7 @@ export default function ProductModal({ product, category, onClose }) {
   }, [onClose]);
 
   const handleCopy = () => {
-    const text = generateOrderText(product, category);
+    const text = generateOrderText(view, category, activeVar ? activeVar.mut : null);
     navigator.clipboard.writeText(text).then(() => {
       setToast(true);
       setTimeout(() => setToast(false), 2500);
@@ -128,9 +149,26 @@ export default function ProductModal({ product, category, onClose }) {
           <div className={styles.priceBox}>
             <span className={styles.priceLabel}>Cena</span>
             <span className={styles.priceValue}>
-              {product.price || 'z kalkulatora'}
+              {view.price || 'z kalkulatora'}
             </span>
           </div>
+
+          {variants.length > 0 && (
+            <div className={styles.tiers}>
+              <span className={styles.tiersLabel}>Wariant mutacji:</span>
+              <div className={styles.tierBtns}>
+                {variants.map((v, i) => (
+                  <button
+                    key={i}
+                    className={`${styles.tierBtn} ${i === tier ? styles.tierActive : ''}`}
+                    onClick={() => setTier(i)}
+                  >
+                    {v.mut || `Wariant ${i + 1}`}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {category === 'Dinos' && (
             <div className={styles.meta}>
@@ -154,7 +192,7 @@ export default function ProductModal({ product, category, onClose }) {
           {product.dino_name && <p className={styles.detail}>Dla: <strong>{product.dino_name}</strong></p>}
           {product.bp_category && <p className={styles.detail}>Kategoria: <strong>{product.bp_category}</strong></p>}
 
-          {category === 'Dinos' && <DinoStats p={product} />}
+          {category === 'Dinos' && <DinoStats p={view} />}
 
           {product.description && <p className={styles.desc}>{product.description}</p>}
 

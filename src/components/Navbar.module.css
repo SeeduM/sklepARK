@@ -57,7 +57,7 @@
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 0 16px rgba(167, 139, 250, 0.5));
-  transition: filter 0.3s ease;
+  transition: filter 0.3s var(--ease-out);
 }
 
 .logoImg:hover {
