@@ -23,7 +23,7 @@ export default function Navbar() {
       <div className={styles.inner}>
         <a href="https://seedum.github.io/sklepARK/" className={styles.logoLink}>
           <img
-            src={`${import.meta.env.BASE_URL}images/logo_bez_bg.png`}
+            src={`${import.meta.env.BASE_URL}images/logo.png`}
             alt="Mroczne Sowy — ARK Shop"
             className={styles.logoImg}
           />
