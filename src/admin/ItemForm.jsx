@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { createItem, updateItem } from './adminApi';
 import { uploadImage } from './uploadImage';
 import { DINO_TYPES, getDinoLabel } from '../utils/dinoTypes';
-import { isAvailable } from '../utils/availability';
+import { getStatus, STATUSES, STATUS_CLASS, STATUS_AVAILABLE } from '../utils/status';
 import styles from './ItemForm.module.css';
 
 function emptyVariant() {
@@ -44,7 +44,7 @@ function initForm(fields, item) {
   const f = {};
   fields.forEach(fld => {
     const cur = item ? item[fld.key] : undefined;
-    if (fld.type === 'toggle') f[fld.key] = item ? isAvailable(cur) : true;
+    if (fld.type === 'status') f[fld.key] = item ? getStatus(cur) : STATUS_AVAILABLE;
     else if (fld.type === 'dino-types') f[fld.key] = cur ? String(cur).split(',').map(s => s.trim()).filter(Boolean) : [];
     else if (fld.type === 'variants') f[fld.key] = initVariants(item);
     else f[fld.key] = cur != null ? String(cur) : '';
@@ -124,7 +124,7 @@ export default function ItemForm({ category, fields, item, dinoNames, onClose, o
     const payload = {};
     fields.forEach(fld => {
       const v = form[fld.key];
-      if (fld.type === 'toggle') payload[fld.key] = v ? 'TRUE' : 'FALSE';
+      if (fld.type === 'status') payload[fld.key] = v || STATUS_AVAILABLE;
       else if (fld.type === 'dino-types') payload[fld.key] = (v || []).join(',');
       else if (fld.type === 'variants') {
         const clean = (v || []).filter(row => Object.values(row).some(x => String(x).trim() !== ''));
@@ -139,10 +139,16 @@ export default function ItemForm({ category, fields, item, dinoNames, onClose, o
 
     setSaving(true);
     try {
-      if (editing) await updateItem(category, payload);
-      else await createItem(category, payload);
+      let savedId = editing ? item.id : null;
+      if (editing) {
+        await updateItem(category, payload);
+      } else {
+        const res = await createItem(category, payload);
+        savedId = res.id;
+      }
       showToast(editing ? 'Zapisano zmiany ✓' : 'Dodano pozycję ✓', 'ok');
-      onSaved();
+      // Optymistycznie: oddaj gotowy wiersz do listy zamiast pełnego refetchu.
+      onSaved({ ...payload, id: savedId }, editing);
     } catch (e2) {
       showToast('Błąd zapisu: ' + e2.message, 'err');
       setSaving(false);
@@ -186,13 +192,16 @@ export default function ItemForm({ category, fields, item, dinoNames, onClose, o
                   placeholder={fld.placeholder || ''} onChange={e => set(fld.key, e.target.value)} />
               )}
 
-              {fld.type === 'toggle' && (
-                <button type="button"
-                  className={`${styles.toggle} ${form[fld.key] ? styles.toggleOn : ''}`}
-                  onClick={() => set(fld.key, !form[fld.key])}>
-                  <span className={styles.knob} />
-                  <span className={styles.toggleLabel}>{form[fld.key] ? 'Dostępny' : 'Niedostępny'}</span>
-                </button>
+              {fld.type === 'status' && (
+                <div className={styles.statusBtns}>
+                  {STATUSES.map(st => (
+                    <button type="button" key={st}
+                      className={`${styles.statusBtn} ${form[fld.key] === st ? styles[`st_${STATUS_CLASS[st]}`] : ''}`}
+                      onClick={() => set(fld.key, st)}>
+                      {st}
+                    </button>
+                  ))}
+                </div>
               )}
 
               {fld.type === 'select' && (

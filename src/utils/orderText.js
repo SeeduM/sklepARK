@@ -1,4 +1,4 @@
-import { isAvailable } from './availability';
+import { getStatus } from './status';
 
 // Generator tekstu zamówienia do wklejenia na Discord
 export function generateOrderText(product, category, tierLabel) {
@@ -18,7 +18,7 @@ Statystyki:
 • STM:   ${mut(product.stm_base, product.stm_mut)}
 • WAGA:  ${mut(product.weight_base, product.weight_mut)}
 
-Status: ${isAvailable(product.available) ? 'Dostępny' : 'Niedostępny'}
+Status: ${getStatus(product.available)}
 ${price}
 ${sep}`;
   }
@@ -35,7 +35,7 @@ ${sep}`;
   return `${icon} ZAMÓWIENIE - ${product.name}
 ${sep}${details}
 
-Status: ${isAvailable(product.available) ? 'Dostępny' : 'Niedostępny'}
+Status: ${getStatus(product.available)}
 ${price}
 ${sep}`;
 }

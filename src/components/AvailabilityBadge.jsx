@@ -1,11 +1,11 @@
 import styles from './AvailabilityBadge.module.css';
-import { isAvailable } from '../utils/availability';
+import { getStatus, STATUS_CLASS } from '../utils/status';
 
 export default function AvailabilityBadge({ available }) {
-  const ok = isAvailable(available);
+  const status = getStatus(available);
   return (
-    <span className={ok ? styles.available : styles.unavailable}>
-      {ok ? 'Dostępny' : 'Niedostępny'}
+    <span className={styles[STATUS_CLASS[status]]}>
+      {status}
     </span>
   );
 }

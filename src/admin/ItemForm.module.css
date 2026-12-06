@@ -253,3 +253,22 @@
 @media (max-width: 640px) {
   .vStats { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Wybór statusu (segmentowane przyciski) */
+.statusBtns { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.statusBtn {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  padding: 0.45rem 0.85rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  transition: all 0.15s;
+}
+.statusBtn:hover { border-color: var(--accent); color: var(--text-primary); }
+.st_available   { background: var(--success-glow); color: var(--success); border-color: rgba(16,185,129,0.5); }
+.st_unavailable { background: var(--danger-glow);  color: var(--danger);  border-color: rgba(239,68,68,0.5); }
+.st_preparing   { background: rgba(245,158,11,0.15); color: #fbbf24; border-color: rgba(245,158,11,0.55); }
+.st_order       { background: rgba(56,189,248,0.15); color: #38bdf8; border-color: rgba(56,189,248,0.55); }

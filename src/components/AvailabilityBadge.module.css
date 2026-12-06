@@ -1,4 +1,4 @@
-.available, .unavailable {
+.available, .unavailable, .preparing, .order {
   font-size: 0.85rem;
   font-weight: 700;
   font-family: var(--font-heading);
@@ -19,4 +19,20 @@
   background: var(--danger-glow);
   color: var(--danger);
   border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* W przygotowaniu — bursztyn */
+.preparing {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.15);
+}
+
+/* Na zamówienie — niebieski */
+.order {
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.15);
 }

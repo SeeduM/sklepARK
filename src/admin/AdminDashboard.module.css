@@ -214,7 +214,7 @@
   }
   .thumb { grid-area: thumb; width: 48px; height: 48px; }
   .rowMain { grid-area: main; }
-  .badge { grid-area: badge; justify-self: start; }
+  .badgeWrap { grid-area: badge; justify-self: start; }
   .rowPrice { grid-area: price; justify-self: end; }
   .rowBtns { grid-area: btns; justify-content: flex-end; }
 }

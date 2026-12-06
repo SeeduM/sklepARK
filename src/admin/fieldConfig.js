@@ -33,7 +33,7 @@ export const CATEGORIES = [
 const F = {
   name:        { key: 'name', label: 'Nazwa', type: 'text', required: true, placeholder: 'np. Rex', hint: 'Nazwa pozycji — widoczna jako tytuł karty.' },
   image:       { key: 'image_url', label: 'Zdjęcie', type: 'image', hint: 'Wybierz plik z komputera — wgra się automatycznie i wstawi link.' },
-  available:   { key: 'available', label: 'Dostępność', type: 'toggle', hint: 'Włączone = "Dostępny", wyłączone = "Niedostępny".' },
+  available:   { key: 'available', label: 'Status', type: 'status', hint: 'Dostępny / Niedostępny / W przygotowaniu / Na zamówienie.' },
   price:       { key: 'price', label: 'Cena', type: 'text', placeholder: 'np. od 5000 albo 800 d$', hint: 'Tekst dowolny. Zostaw puste → pokaże "z kalkulatora".' },
   description: { key: 'description', label: 'Opis', type: 'textarea', placeholder: 'Krótki opis pozycji', hint: 'Opis widoczny w okienku szczegółów.' },
 };

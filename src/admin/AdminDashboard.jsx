@@ -3,7 +3,7 @@ import { listItems, deleteItem } from './adminApi';
 import { CATEGORIES, FIELD_CONFIG } from './fieldConfig';
 import { DINO_TYPES, DINO_ICONS, getDinoLabel } from '../utils/dinoTypes';
 import ItemForm from './ItemForm';
-import { isAvailable } from '../utils/availability';
+import AvailabilityBadge from '../components/AvailabilityBadge';
 import styles from './AdminDashboard.module.css';
 
 export default function AdminDashboard({ onLogout, showToast }) {
@@ -54,10 +54,11 @@ export default function AdminDashboard({ onLogout, showToast }) {
     if (!deleteTarget) return;
     setDeleting(true);
     try {
-      await deleteItem(category, deleteTarget.id);
+      const id = deleteTarget.id;
+      await deleteItem(category, id);
       showToast('Usunięto: ' + deleteTarget.name, 'ok');
       setDeleteTarget(null);
-      await load(category);
+      setItems(prev => prev.filter(it => it.id !== id)); // lokalnie, bez refetchu
     } catch (e) {
       showToast('Błąd usuwania: ' + e.message, 'err');
     } finally {
@@ -65,9 +66,15 @@ export default function AdminDashboard({ onLogout, showToast }) {
     }
   }
 
-  function onSaved() {
+  function onSaved(savedItem, wasEditing) {
     setFormItem(undefined);
-    load(category);
+    // Optymistycznie aktualizuj listę lokalnie — bez czekania na ponowny odczyt z Google.
+    setItems(prev => wasEditing
+      ? prev.map(it => it.id === savedItem.id ? { ...it, ...savedItem } : it)
+      : [...prev, savedItem]);
+    if (category === 'Dinos') {
+      listItems('Dinos').then(d => setDinoNames(d.map(x => x.name).filter(Boolean))).catch(() => {});
+    }
   }
 
   return (
@@ -133,9 +140,7 @@ export default function AdminDashboard({ onLogout, showToast }) {
                   (category === 'Dinos' ? `Lvl ${item.level || '?'}` : '')}
               </span>
             </div>
-            <span className={`${styles.badge} ${isAvailable(item.available) ? styles.on : styles.off}`}>
-              {isAvailable(item.available) ? 'Dostępny' : 'Niedostępny'}
-            </span>
+            <span className={styles.badgeWrap}><AvailabilityBadge available={item.available} /></span>
             <span className={styles.rowPrice}>{item.price || '—'}</span>
             <div className={styles.rowBtns}>
               <button className={styles.edit} onClick={() => setFormItem(item)}>Edytuj</button>
