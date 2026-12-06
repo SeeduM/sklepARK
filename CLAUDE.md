@@ -10,7 +10,7 @@ React + Vite, GitHub Pages. Sklep z itemami ARK Survival Ascended.
 ## Dane
 - Źródło: Google Sheets via gviz API (publiczny arkusz)
 - Sheet ID w `.env` jako `VITE_SHEET_ID` (nie commitować)
-- Arkusz: https://docs.google.com/spreadsheets/d/1lf1x7u0-XH2h-jHvtsjgBaFl6R7H4f69-HgtUz4Hkbg
+- Arkusz: https://docs.google.com/spreadsheets/d/1J8YabhvGZF26EUrBwQiqfA9hK89owtR6e8adh5ucFiM
 - Arkusz musi być udostępniony publicznie (każdy z linkiem może wyświetlać)
 - Hook: `src/hooks/useSheetData.js` — pobiera dane przez `gviz/tq?tqx=out:json&sheet=NAZWA`
 
